@@ -28,7 +28,7 @@ projects: []
 
 <audio controls src="/audio/20260819-VocaliseFirstTry.wav"></audio>
 
-An untitled sketch for piano which I began writing in July 2026:
+An untitled and not-yet-finished sketch for piano which I began writing in July 2026:
 
 <audio controls src="/audio/20260822-PianoSketch.wav"></audio>
 
