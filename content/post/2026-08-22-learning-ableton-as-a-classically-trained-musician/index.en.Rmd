@@ -62,7 +62,7 @@ I highly recommend the [Seed To Stage 11-day course](https://seedtostage.com/cou
 
 ## What I would have done differently
 
-I am a classically-trained pianist and composer. Having notation software made this process easier, but at the same time I bought Ableton, I would have bought a MIDI keyboard with 88 weighted keys^[I didn't realize how much I've spoiled myself with weighted keys until I started trying out some MIDI keyboards without weight to them. It really makes note input a lot more difficult to use those.]. Otherwise, I'm very pleased about how this has gone. 
+I am a classically-trained pianist and composer. Having notation software made this process easier, but at the same time I bought Ableton, I would have bought a MIDI keyboard with 88 weighted keys.^[I didn't realize how much I've spoiled myself with weighted keys until I started trying out some MIDI keyboards without weight to them. It really makes note input a lot more difficult to use those.] Otherwise, I'm very pleased about how this has gone. 
 
 ## What's coming next
 
