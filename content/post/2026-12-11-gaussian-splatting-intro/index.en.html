@@ -29,11 +29,12 @@ projects: []
 <div id="introduction" class="section level2">
 <h2>Introduction</h2>
 <p>When I attended <a href="https://cvpr.thecvf.com/Conferences/2024">CVPR 2024</a>, one theme repeatedly came up in the talks I went to: <a href="https://en.wikipedia.org/wiki/Gaussian_splatting">Gaussian Splatting</a>. I promised myself I’d eventually learn what this is. OMSCS, of course, was keeping me busy but I finally managed to learn about Gaussian splatting thanks to the addition of <a href="https://omscs.gatech.edu/cs-8803-o27-computer-graphics-ai-era">CS 8803 O27: Computer Graphics in the AI Era</a> to OMSCS, which I took this semester (Fall 2026).</p>
-<p>Here, I describe the process of data collection and application of Gaussian splatting to data I myself collected.</p>
+<p>Here, I briefly describe the process of data collection and the result from executing Gaussian splatting to the collected images.</p>
 </div>
 <div id="final-result" class="section level2">
 <h2>Final result</h2>
-<p>If you don’t want to bother with reading all of the details, here’s the final result.</p>
+<p>For those of you not familiar with Gaussian splatting for radiance field simulation, it is simply the following: can I generate a 360 view of a scene using 2D images?</p>
+<p>It will take me a long time to write out all of the math behind this, but for now, here’s the final result.</p>
 <video width="100%" controls>
 <source src="/videos/orbit_v2.mp4" type="video/mp4">
 <p>Your browser does not support the video tag.
@@ -45,7 +46,7 @@ projects: []
 </div>
 <div id="data-collection" class="section level2">
 <h2>Data Collection</h2>
-<p>I struggled going through quite a few iterations of how to do data collection effectively using minimal equipment (i.e., just my smartphone). Eventually, I took the route of creating a bunch of video and extracting images from them.</p>
+<p>I went through quite a few iterations trying to figure out how to collect data effectively using minimal equipment (i.e., just my smartphone). Eventually, I settled on recording several videos and extracting one frame every two seconds.</p>
 <div style="display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;">
 <video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_1.mp4">
 </video>
@@ -58,5 +59,6 @@ projects: []
 <video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_5.mp4">
 </video>
 </div>
-<p>These images were then extracted using</p>
+<p>The videos were recorded in 4K using my Pixel 9. I then used <a href="https://colmap.github.io/pycolmap/index.html">PyColMAP</a> to extract <a href="https://en.wikipedia.org/wiki/Scale-invariant_feature_transform">SIFT features</a> to build a 3D point cloud used for the splatting.</p>
+<p>The 3D Gaussians were then optimized to reproduce the original images as closely as possible, allowing the scene to be rendered from new viewpoints.</p>
 </div>
