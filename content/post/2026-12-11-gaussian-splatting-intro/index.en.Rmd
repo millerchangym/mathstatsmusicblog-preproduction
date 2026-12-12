@@ -48,22 +48,12 @@ I used ChatGPT Plus, as of 12/11/2026, to generate the Python code used here.
 
 I struggled going through quite a few iterations of how to do data collection effectively using minimal equipment (i.e., just my smartphone). Eventually, I took the route of creating a bunch of video and extracting images from them.
 
-<div style="display: flex; gap: 8px; align-items: center;">
-  <video style="flex: 1; min-width: 0;" controls>
-    <source src="/videos/chicken_1.mp4" type="video/mp4">
-  </video>
-  <video style="flex: 1; min-width: 0;" controls>
-    <source src="/videos/chicken_2.mp4" type="video/mp4">
-  </video>
-  <video style="flex: 1; min-width: 0;" controls>
-    <source src="/videos/chicken_3.mp4" type="video/mp4">
-  </video>
-  <video style="flex: 1; min-width: 0;" controls>
-    <source src="/videos/chicken_4.mp4" type="video/mp4">
-  </video>
-  <video style="flex: 1; min-width: 0;" controls>
-    <source src="/videos/chicken_5.mp4" type="video/mp4">
-  </video>
+<div style="display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;">
+<video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_1.mp4"></video>
+<video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_2.mp4"></video>
+<video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_3.mp4"></video>
+<video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_4.mp4"></video>
+<video style="width: 100%; height: auto; display: block;" controls src="/videos/chicken_5.mp4"></video>
 </div>
 
 These images were then extracted using 
