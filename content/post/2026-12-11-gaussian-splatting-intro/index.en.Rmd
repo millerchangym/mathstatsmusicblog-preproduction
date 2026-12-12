@@ -61,3 +61,5 @@ I went through quite a few iterations trying to figure out how to collect data e
 The videos were recorded in 4K using my Pixel 9. I then used [PyColMAP](https://colmap.github.io/pycolmap/index.html) to extract [SIFT features](https://en.wikipedia.org/wiki/Scale-invariant_feature_transform) to build a 3D point cloud used for the splatting.
 
 The 3D Gaussians were then optimized to reproduce the original images as closely as possible, allowing the scene to be rendered from new viewpoints.
+
+More details to come in future posts!
