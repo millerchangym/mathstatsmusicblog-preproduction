@@ -1,0 +1,69 @@
+---
+title: Three-dimensional Gaussian splatting applied to a Statue of Liberty rubber
+  chicken
+author: Yeng Miller-Chang
+date: '2026-12-11'
+slug: gaussian-splatting-intro
+categories: []
+tags:
+  - machine-learning
+  - ai
+  - computer-graphics
+  - computer-vision
+  - gaussian-splatting
+subtitle: ''
+summary: ''
+authors: []
+lastmod: '2026-12-11T22:09:16-06:00'
+featured: false
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: false
+projects: []
+---
+
+*Views and opinions expressed are solely my own.*
+
+## Introduction
+
+When I attended [CVPR 2024](https://cvpr.thecvf.com/Conferences/2024), one theme repeatedly came up in the talks I went to: [Gaussian Splatting](https://en.wikipedia.org/wiki/Gaussian_splatting). I promised myself I'd eventually learn what this is. OMSCS, of course, was keeping me busy but I finally managed to learn about Gaussian splatting thanks to the addition of [CS 8803 O27: Computer Graphics in the AI Era](https://omscs.gatech.edu/cs-8803-o27-computer-graphics-ai-era) to OMSCS, which I took this semester (Fall 2026). 
+
+Here, I describe the process of data collection and application of Gaussian splatting to data I myself collected.
+
+## Final result
+
+If you don't want to bother with reading all of the details, here's the final result. 
+
+<video width="100%" controls>
+  <source src="/videos/orbit_v2.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+## AI disclosure
+
+I used ChatGPT Plus, as of 12/11/2026, to generate the Python code used here.
+
+## Data Collection
+
+I struggled going through quite a few iterations of how to do data collection effectively using minimal equipment (i.e., just my smartphone). Eventually, I took the route of creating a bunch of video and extracting images from them.
+
+<div style="display: flex; gap: 8px; align-items: center;">
+  <video style="flex: 1; min-width: 0;" controls>
+    <source src="/videos/chicken_1.mp4" type="video/mp4">
+  </video>
+  <video style="flex: 1; min-width: 0;" controls>
+    <source src="/videos/chicken_2.mp4" type="video/mp4">
+  </video>
+  <video style="flex: 1; min-width: 0;" controls>
+    <source src="/videos/chicken_3.mp4" type="video/mp4">
+  </video>
+  <video style="flex: 1; min-width: 0;" controls>
+    <source src="/videos/chicken_4.mp4" type="video/mp4">
+  </video>
+  <video style="flex: 1; min-width: 0;" controls>
+    <source src="/videos/chicken_5.mp4" type="video/mp4">
+  </video>
+</div>
+
+These images were then extracted using 
