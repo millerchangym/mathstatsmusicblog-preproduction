@@ -1,0 +1,226 @@
+---
+title: On the prior effective sample size in Bayesian statistics
+author: Yeng Miller-Chang
+date: '2026-12-24'
+slug: prior-eff-sample-size
+categories: []
+tags:
+  - bayesian-statistics
+  - statistics
+subtitle: ''
+summary: ''
+authors: []
+lastmod: '2026-12-24T23:24:22-06:00'
+featured: false
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: false
+projects: []
+---
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>When I took Bayesian Statistics (ISYE 6420), our main textbook <em>Engineering Biostatistics</em> by Vidakovic (see <a href="https://statbook.gatech.edu/" class="uri">https://statbook.gatech.edu/</a>) mentioned the idea of an effective sample size for prior elicitation (which I’ll refer to as just “ESS” for this post) in section 8.5. I was not satisfied with the relatively handwavy explanation provided and since I’ll be TA-ing for ISYE 6420 in about a week, I figure I should probably understand what exactly is going on with ESS.</p>
+</div>
+<div id="with-the-conjugate-prior" class="section level2">
+<h2>With the conjugate prior</h2>
+<p>After quite a bit of digging, I found a paper that seems to cover exactly what ESS is in a not-so-handwavy fashion: Diaconis and Ylvisaker (1979). In this paper, in equation (2.1), they define the exponential family <span class="math inline">\(\{P_{\boldsymbol{\theta}}\}\)</span> of probability measures through a <span class="math inline">\(\sigma\)</span>-finite measure <span class="math inline">\(\mu\)</span> on the Borel sets of <span class="math inline">\(\mathbb{R}^d\)</span> by<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>
+<span class="math display">\[\begin{equation}
+\mathrm{d}P_{\boldsymbol{\theta}}(\mathbf{x}) = \exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)\mathrm{d}\mu(\mathbf{x})\text{.}
+\end{equation}\]</span>
+Here, <span class="math inline">\(\boldsymbol{\theta}\)</span> is the usual parameter vector and with the bolding of <span class="math inline">\(\mathbf{x}\)</span>, the above is used to refer to the vector form of the exponential family. For those of you who do not know measure theory, the above will perhaps be more recognizable as
+<span class="math display">\[\begin{equation}
+f_{\boldsymbol{\theta}}(\mathbf{x}) = \exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)h(\mathbf{x})
+\end{equation}\]</span>
+where in this case <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span> refers to the probability mass/density function of a random vector (random variable in the one-dimensional case). Both <span class="math inline">\(M\)</span> and <span class="math inline">\(h\)</span> are considered functions with real-valued outputs. Assuming <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span> is a probability density function, we know it integrates to <span class="math inline">\(1\)</span>, so
+<span class="math display">\[\begin{equation}
+\int_{\mathbb{R}^d}f_{\boldsymbol{\theta}}(\mathbf{x})\mathrm{d}\mathbf{x} = \int_{\mathbb{R}^d}\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)h(\mathbf{x})\mathrm{d}\mathbf{x} = 1\text{.}
+\end{equation}\]</span>
+Suppose we treat the above as a function of <span class="math inline">\(\boldsymbol{\theta}\)</span> and we allow for the interchange of differentiation and integration. The <span class="math inline">\(1\)</span> differentiates to <span class="math inline">\(0\)</span>, and then we have
+<span class="math display">\[\begin{align}
+\nabla_{\boldsymbol{\theta}}\int_{\mathbb{R}^d}f_{\boldsymbol{\theta}}(\mathbf{x})\mathrm{d}\mathbf{x} &amp;= \nabla_{\boldsymbol{\theta}} \int_{\mathbb{R}^d}\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)h(\mathbf{x})\mathrm{d}\mathbf{x} \\
+&amp;= \int_{\mathbb{R}^d}\nabla_{\boldsymbol{\theta}}\left[\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)h(\mathbf{x})\right]\mathrm{d}\mathbf{x} \\
+&amp;= \int_{\mathbb{R}^d}\nabla_{\boldsymbol{\theta}}\left[\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)\right]h(\mathbf{x})\mathrm{d}\mathbf{x} \\
+&amp;= \int_{\mathbb{R}^d}\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)\nabla_{\boldsymbol{\theta}}\left[\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right]h(\mathbf{x})\mathrm{d}\mathbf{x} \\
+&amp;= \int_{\mathbb{R}^d}\exp\left(\mathbf{x} \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right)\left[\mathbf{x} - \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \right]h(\mathbf{x})\mathrm{d}\mathbf{x} \\
+&amp;= \int_{\mathbb{R}^d}\left[\mathbf{x} - \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \right]f_{\boldsymbol{\theta}}(\mathbf{x})\mathrm{d}\mathbf{x} \\
+&amp;= \mathbb{E}\left[\mathbf{X} - \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \mid \boldsymbol{\theta}\right] \\
+&amp;= \mathbb{E}\left[\mathbf{X} \mid \boldsymbol{\theta}\right] - \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \\
+&amp;= 0\text{.}
+\end{align}\]</span>
+Hence
+<span class="math display">\[\begin{equation}
+\mathbb{E}\left[\mathbf{X} \mid \boldsymbol{\theta}\right] = \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \text{.}
+\end{equation}\]</span>
+But we are in Bayesian land, and with being in Bayesian land, we assume there is a prior distribution <span class="math inline">\(\pi_{\boldsymbol{\Theta}}\)</span> (which we assume integrates to <span class="math inline">\(1\)</span>) being applied to the parameter vector. (Note I am using <span class="math inline">\(\boldsymbol{\Theta}\)</span> to denote the random variable associated with a realization <span class="math inline">\(\boldsymbol{\theta}\)</span>.) If we were to take the expectation above with respect to <span class="math inline">\(\boldsymbol{\Theta}\)</span>, the paper shows that if <span class="math inline">\(\mathbf{X} = (X_1, \ldots, X_n)\)</span> are drawn from the distribution associated with <span class="math inline">\(f_{\boldsymbol{\Theta}}\)</span> that
+<span class="math display">\[\begin{equation}
+\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right] = \dfrac{n_0}{n_0 + n}\mathbf{x}_0 + \dfrac{n}{n_0 + n}\bar{\mathbf{X}}_n
+\end{equation}\]</span>
+where <span class="math inline">\(\bar{\mathbf{X}}_n = \dfrac{1}{n}\sum_{i=1}^{n}\mathbf{X}_i\)</span> is the sample mean, and <span class="math inline">\(\mathbf{x}_0\)</span> is some value in the interior of the support of the measure <span class="math inline">\(\mu\)</span>. Here it is assumed that <span class="math inline">\(\pi_{\boldsymbol{\Theta}}\)</span> depends on <span class="math inline">\(\mathbf{x}_0\)</span> and a value <span class="math inline">\(n_0 &gt; 0\)</span> such that
+<span class="math display">\[\begin{equation}
+\pi_{\boldsymbol{\Theta}} \propto \exp\left(n_0\left(\mathbf{x}_0 \cdot \boldsymbol{\theta} - M(\boldsymbol{\theta}) \right) \right)\text{.}
+\end{equation}\]</span>
+We observe the above, by design, yields a conjugate prior because it’s functionally in the same form as <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span>. Then, the authors go on to say:</p>
+<blockquote>
+<p>The weights in the linear combination [associated with <span class="math inline">\(\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right]\)</span>] are proportional to <span class="math inline">\(n_0\)</span> and the sample size—in this sense <span class="math inline">\(n_0\)</span> might be thought of as a prior sample size.</p>
+</blockquote>
+</div>
+<div id="applying-the-above-to-vidakovics-examples" class="section level2">
+<h2>Applying the above to Vidakovic’s examples</h2>
+<div id="binomial-beta" class="section level3">
+<h3>Binomial-Beta</h3>
+<p>First, Vidakovic covers the Binomial-Beta prior. In this case, we have <span class="math inline">\(n\)</span> fixed (note this is the number of trials, not the sample size) and a parameter of interest <span class="math inline">\(p\)</span>, so
+<span class="math display">\[\begin{align}
+f_{\theta}(x) &amp;= \binom{n}{x}p^x(1-p)^{n-x} \\
+&amp;= \exp\log\left(\binom{n}{x}p^x(1-p)^{n-x}\right) \\
+&amp;= \exp\left(\log\binom{n}{x} + x\log p + (n-x)\log(1-p)\right) \\
+&amp;= \exp\left(\log\binom{n}{x} + x\left[\log p - \log(1-p)\right] + n\log(1-p)\right) \\
+&amp;= \exp\left(\log\binom{n}{x}\right)\exp\left(x\log\left(\dfrac{p}{1-p}\right) + n\log(1-p)\right)\text{.}
+\end{align}\]</span>
+We observe that <span class="math inline">\(\exp\left(\log\binom{n}{x}\right)\)</span> is a function of <span class="math inline">\(x\)</span>, so we write <span class="math inline">\(h(x) = \exp\left(\log\binom{n}{x}\right)\)</span>.</p>
+<p>The above also suggests that <span class="math inline">\(\theta = \log\left(\dfrac{p}{1-p}\right)\)</span>. With this being true, we have that <span class="math inline">\(e^{\theta} = \dfrac{p}{1-p}\)</span>, so that <span class="math inline">\(e^{-\theta} = \dfrac{1-p}{p} = \dfrac{1}{p} - 1\)</span>. Hence <span class="math inline">\(p = \dfrac{1}{1+e^{-\theta}}\)</span>,<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a> and thus
+<span class="math display">\[\begin{equation}
+1 - p = 1 - \dfrac{1}{1+e^{-\theta}} = \dfrac{1 + e^{-\theta} - 1}{1+e^{-\theta}} = \dfrac{ e^{-\theta}}{1+e^{-\theta}} \text{.}
+\end{equation}\]</span>
+Hence
+<span class="math display">\[\begin{equation}
+n\log(1-p) = n\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}} \right)
+\end{equation}\]</span>
+and (note the minus sign on the <span class="math inline">\(M(\boldsymbol{\Theta})\)</span> in the definition of <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span>!)
+<span class="math display">\[\begin{equation}
+M(\theta) = - n\log(1-p) = -n\log\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}}\right) = -n\log\left( \dfrac{1}{e^{\theta} + 1}\right) = n\log(e^\theta + 1)
+\end{equation}\]</span>
+after multiplying both the numerator and denominator by <span class="math inline">\(e^\theta\)</span> and recalling that <span class="math inline">\(\log(a/b) = \log(a) - \log(b)\)</span>.
+The Beta prior on <span class="math inline">\(p\)</span> is given by
+<span class="math display">\[\begin{align}
+\pi(p) &amp;= \dfrac{\Gamma(a + b)}{\Gamma(a)\Gamma(b)}p^{a-1}(1-p)^{b-1} \propto p^{a-1}(1-p)^{b-1}\text{.}
+\end{align}\]</span>
+Note that we must find the density of <span class="math inline">\(\boldsymbol{\Theta}\)</span>, not of <span class="math inline">\(p\)</span>. As shown above,
+<span class="math display">\[\begin{equation}
+p = \dfrac{1}{1+e^{-\theta}} = \dfrac{e^{\theta}}{e^{\theta}+1}\text{,}
+\end{equation}\]</span></p>
+<p>so we can apply the standard transformation formula from probability and yield
+<span class="math display">\[\begin{equation}
+\pi_{\Theta}(\theta) = \pi(p) \cdot \left|\dfrac{\mathrm{d}p}{\mathrm{d}\theta} \right| = \pi(p) \cdot \dfrac{(e^\theta + 1)e^{\theta} - e^{\theta}e^{\theta}}{(e^\theta + 1)^2}
+\end{equation}\]</span>
+using the quotient rule from calculus. We next observe that
+<span class="math display">\[\begin{equation}
+\dfrac{(e^\theta + 1)e^{\theta} - e^{\theta}e^{\theta}}{(e^\theta + 1)^2} = \dfrac{(e^\theta + 1)e^{\theta}}{(e^\theta + 1)^2} - \dfrac{e^{\theta}e^{\theta}}{(e^\theta + 1)^2} = p - p^2 = p(1-p)\text{.}
+\end{equation}\]</span>
+Hence,
+<span class="math display">\[\begin{align}
+\pi_{\Theta}(\theta) &amp;= \pi(p) \cdot \left|\dfrac{\mathrm{d}p}{\mathrm{d}\theta} \right| \\
+&amp;= \pi(p) \cdot p(1-p) \\
+&amp;\propto p^a(1-p)^b \\
+&amp;= \exp\log(p^a(1-p)^b) \\
+&amp;= \exp\left(a\log p + b\log(1-p) \right) \\
+&amp;= \exp\left(a\log p + (a+b-a)\log(1-p) \right) \\
+&amp;= \exp\left(a\left[\log p - \log(1-p)\right] + (a+b)\log(1-p) \right) \\
+&amp;= \exp\left(a\log\left(\dfrac{p}{1-p}\right) + (a+b)\log(1-p) \right) \\
+&amp;= \exp\left(a\log\left(\dfrac{p}{1-p}\right) + \dfrac{a+b}{n} \cdot n\log(1-p)  \right) \\
+&amp;= \exp\left(a\log\left(\dfrac{p}{1-p}\right) - \dfrac{a+b}{n} M(\theta)  \right) \\
+&amp;= \exp\left(\dfrac{a+b}{n} \left[\dfrac{na}{a+b}\log\left(\dfrac{p}{1-p}\right) - M(\theta)\right]  \right) \text{.}
+\end{align}\]</span>
+This suggests that <span class="math inline">\(n_0 = \dfrac{a + b}{n}\)</span>, which is measured in units of the number of Binomial random variables. If we look at example 8.5 in Vidakovic, it states for a <span class="math inline">\(\mathrm{Beta}(\alpha, \beta)\)</span> prior:</p>
+<blockquote>
+<p>Due to this interplay between <span class="math inline">\(n\)</span> and prior parameters, the sum <span class="math inline">\(\alpha + \beta\)</span> is called the
+prior sample size, and it measures the influence of the prior as if additional
+experimentation was performed and <span class="math inline">\(\alpha + \beta\)</span> trials have been added.</p>
+</blockquote>
+<p>So we must compute <span class="math inline">\(n_0\)</span> in terms of the number of trials. Since each binomial random variable has <span class="math inline">\(n\)</span> trials, that means that the ESS is given by
+<span class="math display">\[\begin{equation}
+n_0n = \dfrac{a + b}{n} \cdot n = a + b\text{,}
+\end{equation}\]</span>
+matching the result of Vidakovic.</p>
+</div>
+<div id="poisson-gamma" class="section level3">
+<h3>Poisson-Gamma</h3>
+<p>For the Poisson-Gamma, we have
+<span class="math display">\[\begin{align}
+f_\theta(\theta) &amp;= \dfrac{e^{-\lambda}\lambda^x}{x!} \\
+&amp;= e^{-\lambda}\exp\log\dfrac{\lambda^x}{x!} \\
+&amp;= \exp(-\lambda)\exp\left(x\log\lambda - \log x! \right) \\
+&amp;= \exp(x \log \lambda - \lambda)\exp(-\log x!)\text{.}
+\end{align}\]</span>
+This suggests <span class="math inline">\(\theta = \log \lambda\)</span>, so <span class="math inline">\(\lambda = e^\theta\)</span> and thus <span class="math inline">\(M(\theta) = \lambda = e^\theta\)</span> (again, note the minus sign) and <span class="math inline">\(h(x) = \exp(-\log x!)\)</span>. With the Gamma prior, we have
+<span class="math display">\[\begin{align}
+\pi(\lambda) &amp;= \dfrac{b^a}{\Gamma(a)}\lambda^{a-1}e^{-b\lambda} \\
+&amp;= \exp\log\dfrac{b^a}{\Gamma(a)}\cdot \exp\left((a-1)\log \lambda - b\lambda \right)
+&amp;\propto \exp\left((a-1)\log \lambda - b\lambda \right)\text{.}
+\end{align}\]</span>
+Applying the transformation formula, noting that <span class="math inline">\(\lambda = e^\theta\)</span>, we have <span class="math inline">\(\left|\dfrac{\mathrm{d}\lambda}{d\theta} \right| = |e^{\theta}| = e^\theta = \lambda\)</span>, hence
+<span class="math display">\[\begin{align}
+\pi_{\Theta}(\theta) &amp;= \pi(\lambda) \lambda \\
+&amp;= \pi(\lambda)\exp\log\lambda \\
+&amp;\propto \exp\left((a-1)\log \lambda - b\lambda + \log \lambda \right) \\
+&amp;= \exp(a \log \lambda - b \lambda) \\
+&amp;= \exp(a \theta - b e^\theta) \\
+&amp;= \exp(a \theta - b M(\theta)) \\
+&amp;= \exp\left(b\left[\dfrac{a}{b}\theta - M(\theta) \right] \right)\text{.}
+\end{align}\]</span>
+Hence, the effective sample size is <span class="math inline">\(n_0 = b\)</span>, matching the result in Vidakovic.</p>
+</div>
+<div id="remaining-results" class="section level3">
+<h3>Remaining results</h3>
+<p>Vidakovic also covers the Normal-Gamma and Normal-Normal cases. I leave these as an exercise to the reader.</p>
+</div>
+</div>
+<div id="the-non-conjugate-prior-case" class="section level2">
+<h2>The non-conjugate prior case</h2>
+<p>Vidakovic states:</p>
+<blockquote>
+<p>The ESS is inferred mainly on conjugate pairs of distributions by comparing hyperparameters of the prior and posterior, or prior and posterior means.</p>
+</blockquote>
+<p>It leads one to wonder what to do about the non-conjugate prior case. Neuenschwander et al. (2019) proposes what they call the expected local-information-ratio ESS, given by
+<span class="math display">\[\begin{equation}
+\mathbb{E}\left[\dfrac{i(p(\theta))}{i_F(\theta)} \right]
+\end{equation}\]</span>
+where all expectations are taken in terms of the prior of <span class="math inline">\(\theta\)</span>, with
+<span class="math display">\[\begin{align}
+&amp;i(p(\theta)) = -\dfrac{\mathrm{d}^2\log p(\theta)}{\mathrm{d}\theta^2} \\
+&amp;i_F(\theta) = -\mathbb{E}\left[\dfrac{\mathrm{d}^2\log f(Y_1 \mid \theta)}{\mathrm{d}\theta^2} \right]
+\end{align}\]</span>
+with the expectation in <span class="math inline">\(i_F(\theta)\)</span> being taken with respect to <span class="math inline">\(Y_1 \mid \theta\)</span>. The paper notes this is not exactly the same as the conjugate-prior computations we performed above, but it is close.</p>
+</div>
+<div id="bibtex-citations" class="section level2">
+<h2>BibTeX citations</h2>
+<pre><code>@book{vidakovic2017,
+  author    = {Vidakovic, Brani},
+  title     = {Engineering Biostatistics: An Introduction
+               Using {MATLAB} and {WinBUGS}},
+  publisher = {John Wiley \&amp; Sons},
+  year      = {2017},
+  isbn      = {978-1-119-16896-6}
+}
+@article{diaconis1979,
+  author  = {Diaconis, Persi and Ylvisaker, Donald},
+  title   = {Conjugate Priors for Exponential Families},
+  journal = {The Annals of Statistics},
+  year    = {1979},
+  volume  = {7},
+  number  = {2},
+  pages   = {269--281},
+  doi     = {10.1214/aos/1176344611}
+}
+@article{neuenschwander2020predictively,
+  author  = {Neuenschwander, Beat and Weber, Sebastian
+             and Schmidli, Heinz and O&#39;Hagan, Anthony},
+  title   = {Predictively Consistent Prior Effective Sample Sizes},
+  journal = {Biometrics},
+  year    = {2020},
+  volume  = {76},
+  number  = {2},
+  pages   = {578--587},
+  doi     = {10.1111/biom.13252}
+}</code></pre>
+</div>
+<div class="footnotes footnotes-end-of-document">
+<hr />
+<ol>
+<li id="fn1"><p>Perhaps in an act of hypocrisy, I’m electing not to state all of the measure-theoretic and convexity stuff here, but the people who want these details are not my intended audience for this post.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>Astute readers will recognize this as the sigmoid function <span class="math inline">\(\sigma(\theta)\)</span>.<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
