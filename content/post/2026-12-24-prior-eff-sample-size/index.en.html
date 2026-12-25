@@ -140,7 +140,7 @@ matching the result of Vidakovic.</p>
 <h3>Poisson-Gamma</h3>
 <p>For the Poisson-Gamma, we have
 <span class="math display">\[\begin{align}
-f_\theta(\theta) &amp;= \dfrac{e^{-\lambda}\lambda^x}{x!} \\
+f_\theta(x) &amp;= \dfrac{e^{-\lambda}\lambda^x}{x!} \\
 &amp;= e^{-\lambda}\exp\log\dfrac{\lambda^x}{x!} \\
 &amp;= \exp(-\lambda)\exp\left(x\log\lambda - \log x! \right) \\
 &amp;= \exp(x \log \lambda - \lambda)\exp(-\log x!)\text{.}
@@ -176,17 +176,18 @@ Hence, the effective sample size is <span class="math inline">\(n_0 = b\)</span>
 </blockquote>
 <p>It leads one to wonder what to do about the non-conjugate prior case. Neuenschwander et al. (2019) proposes what they call the expected local-information-ratio ESS, given by
 <span class="math display">\[\begin{equation}
-\mathbb{E}\left[\dfrac{i(p(\theta))}{i_F(\theta)} \right]
+\mathbb{E}\left[\dfrac{i(\pi(\theta))}{i_F(\theta)} \right]
 \end{equation}\]</span>
 where all expectations are taken in terms of the prior of <span class="math inline">\(\theta\)</span>, with
 <span class="math display">\[\begin{align}
-&amp;i(p(\theta)) = -\dfrac{\mathrm{d}^2\log p(\theta)}{\mathrm{d}\theta^2} \\
-&amp;i_F(\theta) = -\mathbb{E}\left[\dfrac{\mathrm{d}^2\log f(Y_1 \mid \theta)}{\mathrm{d}\theta^2} \right]
+&amp;i(p(\theta)) = -\dfrac{\mathrm{d}^2\log \pi(\theta)}{\mathrm{d}\theta^2} \\
+&amp;i_F(\theta) = -\mathbb{E}\left[\dfrac{\mathrm{d}^2\log f_\theta(x)}{\mathrm{d}\theta^2} \right]
 \end{align}\]</span>
-with the expectation in <span class="math inline">\(i_F(\theta)\)</span> being taken with respect to <span class="math inline">\(Y_1 \mid \theta\)</span>. The paper notes this is not exactly the same as the conjugate-prior computations we performed above, but it is close.</p>
+with the expectation in <span class="math inline">\(i_F(\theta)\)</span> being taken with respect to <span class="math inline">\(X \mid \theta\)</span>. The paper notes this is not exactly the same as the conjugate-prior computations we performed above, but it is close.</p>
 </div>
 <div id="bibtex-citations" class="section level2">
 <h2>BibTeX citations</h2>
+<p>GPT-6.3 Astra was used to generate the citations below.</p>
 <pre><code>@book{vidakovic2017,
   author    = {Vidakovic, Brani},
   title     = {Engineering Biostatistics: An Introduction
@@ -205,7 +206,7 @@ with the expectation in <span class="math inline">\(i_F(\theta)\)</span> being t
   pages   = {269--281},
   doi     = {10.1214/aos/1176344611}
 }
-@article{neuenschwander2020predictively,
+@article{neuenschwander2020,
   author  = {Neuenschwander, Beat and Weber, Sebastian
              and Schmidli, Heinz and O&#39;Hagan, Anthony},
   title   = {Predictively Consistent Prior Effective Sample Sizes},
