@@ -76,7 +76,8 @@ From here, we have some tedious algebra. We observe that
 <span class="math display">\[\begin{align}
 \left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) &amp;= \left(\mathbf{y}^T - \boldsymbol{\beta}^T\mathbf{X}^T \right)\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) \\
 &amp;= \mathbf{y}^{T}\mathbf{y} - \mathbf{y}^{T}\mathbf{X}\boldsymbol{\beta} - \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} + \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta} \\
-\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &amp;= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) = \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
+\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &amp;= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
+&amp;= \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
 &amp;= \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} - \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
 \end{align}\]</span>
 We note the symmetry of the Euclidean inner product with vectors (i.e., <span class="math inline">\(\mathbf{x}^{T}\mathbf{y} = \mathbf{y}^{T}\mathbf{x}\)</span>) and the fact that since <span class="math inline">\(\mathbf{V}\)</span> is symmetric positive definite, it has a symmetric inverse. Thus
@@ -205,7 +206,7 @@ Let <span class="math inline">\(\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\m
 \boldsymbol{\mu}_t &amp;= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
 &amp;= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
 \end{align}\]</span>
-<strong>Note</strong>. Nowhere on here is it required that <span class="math inline">\(\mathbf{X}\)</span> has full-column rank. We recall that full-column rank of <span class="math inline">\(\mathbf{X}\)</span> implies uniqueness of <span class="math inline">\(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}\)</span>. To assess uniqueness of the above result, suppose
+<strong>Note</strong>. Nowhere on here is it required that <span class="math inline">\(\mathbf{X}\)</span> has full-column rank. We recall that full-column rank of <span class="math inline">\(\mathbf{X}\)</span> implies uniqueness of <span class="math inline">\(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}\)</span>. To assess uniqueness of the above result, without assuming that <span class="math inline">\(\mathbf{X}\)</span> necessarily has full-column rank, suppose
 <span class="math display">\[\begin{equation}
 \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} = \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{X}^{T}\mathbf{y}\text{.}
 \end{equation}\]</span>

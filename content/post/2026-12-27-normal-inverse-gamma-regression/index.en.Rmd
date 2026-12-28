@@ -79,7 +79,8 @@ From here, we have some tedious algebra. We observe that
 \begin{align}
 \left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) &= \left(\mathbf{y}^T - \boldsymbol{\beta}^T\mathbf{X}^T \right)\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) \\
 &= \mathbf{y}^{T}\mathbf{y} - \mathbf{y}^{T}\mathbf{X}\boldsymbol{\beta} - \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} + \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta} \\
-\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) = \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
+\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
+&= \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
 &= \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} - \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
 \end{align}
 We note the symmetry of the Euclidean inner product with vectors (i.e., $\mathbf{x}^{T}\mathbf{y} = \mathbf{y}^{T}\mathbf{x}$) and the fact that since $\mathbf{V}$ is symmetric positive definite, it has a symmetric inverse. Thus
@@ -212,7 +213,7 @@ Let $\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{
 \boldsymbol{\mu}_t &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
 &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
 \end{align} 
-**Note**. Nowhere on here is it required that $\mathbf{X}$ has full-column rank. We recall that full-column rank of $\mathbf{X}$ implies uniqueness of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$. To assess uniqueness of the above result, suppose
+**Note**. Nowhere on here is it required that $\mathbf{X}$ has full-column rank. We recall that full-column rank of $\mathbf{X}$ implies uniqueness of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$. To assess uniqueness of the above result, without assuming that $\mathbf{X}$ necessarily has full-column rank, suppose
 \begin{equation}
 \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} = \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{X}^{T}\mathbf{y}\text{.}
 \end{equation}
