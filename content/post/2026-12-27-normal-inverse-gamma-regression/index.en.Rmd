@@ -212,3 +212,4 @@ Let $\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{
 \boldsymbol{\mu}_t &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
 &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
 \end{align} 
+**Note**. Nowhere on here is it required that $\mathbf{X}$ has full-column rank. Of course, if we want the solution to be unique, we will need that condition.
