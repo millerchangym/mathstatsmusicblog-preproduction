@@ -54,7 +54,11 @@ Now we make use of the fact that
 <span class="math display">\[\begin{equation}
 f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) = \int_{0}^{\infty}f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}(\boldsymbol{\beta}, \sigma^2 \mid \mathbf{y}) \mathrm{d}\sigma^2\text{.}
 \end{equation}\]</span>
-Note <span class="math inline">\(\sigma^{-2} = 1/\sigma^2\)</span>. Thus, we recognize as a function of <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}\)</span> is proportional to an inverse-Gamma density with shape parameter <span class="math inline">\(\dfrac{n}{2} + \dfrac{p}{2} + a\)</span> and scale parameter <span class="math inline">\(\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b\)</span>. If we suppose the shape parameter is <span class="math inline">\(c\)</span> and the scale parameter is <span class="math inline">\(d\)</span>, the inverse-Gamma density is
+Note <span class="math inline">\(\sigma^{-2} = 1/\sigma^2\)</span>. Thus, we recognize as a function of <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}\)</span> is proportional to an inverse-Gamma density with shape parameter <span class="math inline">\(\dfrac{n}{2} + \dfrac{p}{2} + a\)</span> and scale parameter
+<span class="math display">\[\begin{equation}
+\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b\text{.}
+\end{equation}\]</span>
+If we suppose the shape parameter is <span class="math inline">\(c\)</span> and the scale parameter is <span class="math inline">\(d\)</span>, the inverse-Gamma density is
 <span class="math display">\[\begin{equation}
 \dfrac{d^c}{\Gamma(c)}(1/x)^{c+1}\exp(-d/x)
 \end{equation}\]</span>
