@@ -19,6 +19,8 @@ image:
 projects: []
 ---
 
+*Views and opinions expressed are solely my own.*
+
 ## Introduction
 
 When I took Bayesian Statistics (ISYE 6420), our main textbook *Engineering Biostatistics* by Vidakovic (see https://statbook.gatech.edu/) mentioned the idea of an effective sample size for prior elicitation (which I'll refer to as just "ESS" for this post) in section 8.5. I was not satisfied with the relatively handwavy explanation provided and since I'll be TA-ing for ISYE 6420 in about a week, I figure I should probably understand what exactly is going on with ESS.
