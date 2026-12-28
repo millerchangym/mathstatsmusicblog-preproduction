@@ -135,7 +135,7 @@ f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) &amp;\propto \
 &amp;\propto \left\{\dfrac{1}{2\tilde{c}}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + 1\right\}^{-(n/2 + p/2 + a )}\text{.}
 \end{align}\]</span>
 This looks like the kernel of a <a href="https://en.wikipedia.org/wiki/Multivariate_t-distribution">multivariate <span class="math inline">\(t\)</span>-distribution</a>. We verify this. To reduce ambiguity, I use <span class="math inline">\(t_{p_t}(\boldsymbol{\mu}_t, \boldsymbol{\Sigma}_t, \nu)\)</span> to denote the parameters according to the Wikipedia definition.</p>
-<p>Clearly <span class="math inline">\(\boldsymbol{\mu}_t = -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\)</span>. As <span class="math inline">\(\boldsymbol{\beta}\)</span> is a <span class="math inline">\(p\)</span>-dimensional vector, we know from matching the exponents that
+<p>Clearly <span class="math inline">\(\boldsymbol{\mu}_t = -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\)</span>. As <span class="math inline">\(\boldsymbol{\beta}\)</span> is a <span class="math inline">\(p\)</span>-dimensional vector, we have <span class="math inline">\(p_t = p\)</span> and we know from matching the exponents that
 <span class="math display">\[\begin{equation}
 \dfrac{\nu + p}{2} = \dfrac{n}{2} + \dfrac{p}{2} + a \implies \dfrac{\nu}{2} = \dfrac{n}{2} + a \implies \nu = n + 2a\text{.}
 \end{equation}\]</span>

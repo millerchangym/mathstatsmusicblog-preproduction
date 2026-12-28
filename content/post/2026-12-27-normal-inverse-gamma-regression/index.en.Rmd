@@ -141,7 +141,7 @@ f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) &\propto \left
 \end{align}
 This looks like the kernel of a [multivariate $t$-distribution](https://en.wikipedia.org/wiki/Multivariate_t-distribution). We verify this. To reduce ambiguity, I use $t_{p_t}(\boldsymbol{\mu}_t, \boldsymbol{\Sigma}_t, \nu)$ to denote the parameters according to the Wikipedia definition.
 
-Clearly $\boldsymbol{\mu}_t = -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}$. As $\boldsymbol{\beta}$ is a $p$-dimensional vector, we know from matching the exponents that
+Clearly $\boldsymbol{\mu}_t = -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}$. As $\boldsymbol{\beta}$ is a $p$-dimensional vector, we have $p_t = p$ and we know from matching the exponents that
 \begin{equation}
 \dfrac{\nu + p}{2} = \dfrac{n}{2} + \dfrac{p}{2} + a \implies \dfrac{\nu}{2} = \dfrac{n}{2} + a \implies \nu = n + 2a\text{.}
 \end{equation}
