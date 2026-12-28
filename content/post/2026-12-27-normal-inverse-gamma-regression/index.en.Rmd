@@ -212,4 +212,20 @@ Let $\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{
 \boldsymbol{\mu}_t &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
 &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
 \end{align} 
-**Note**. Nowhere on here is it required that $\mathbf{X}$ has full-column rank. Of course, if we want the solution to be unique, we will need that condition.
+**Note**. Nowhere on here is it required that $\mathbf{X}$ has full-column rank. We recall that full-column rank of $\mathbf{X}$ implies uniqueness of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$. To assess uniqueness of the above result, suppose
+\begin{equation}
+\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} = \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{X}^{T}\mathbf{y}\text{.}
+\end{equation}
+Then
+\begin{equation}
+\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{0}
+\end{equation}
+or
+\begin{equation}
+\mathbf{X}^{T}\mathbf{X}(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2}) = \mathbf{0}\text{.}
+\end{equation}
+Multiplying both sides by $(\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}$ yields
+\begin{equation}
+\tilde{\mathbf{A}}(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2}) = \mathbf{0} \implies \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} =\tilde{\mathbf{A}} \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} \text{.}
+\end{equation}
+One can now add $\left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}$ to both sides, demonstrating that the solution is invariant to the choice of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$.

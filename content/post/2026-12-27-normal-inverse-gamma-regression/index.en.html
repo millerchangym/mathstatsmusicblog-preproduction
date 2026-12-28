@@ -205,4 +205,20 @@ Let <span class="math inline">\(\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\m
 \boldsymbol{\mu}_t &amp;= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
 &amp;= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
 \end{align}\]</span>
-<strong>Note</strong>. Nowhere on here is it required that <span class="math inline">\(\mathbf{X}\)</span> has full-column rank. Of course, if we want the solution to be unique, we will need that condition.</p>
+<strong>Note</strong>. Nowhere on here is it required that <span class="math inline">\(\mathbf{X}\)</span> has full-column rank. We recall that full-column rank of <span class="math inline">\(\mathbf{X}\)</span> implies uniqueness of <span class="math inline">\(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}\)</span>. To assess uniqueness of the above result, suppose
+<span class="math display">\[\begin{equation}
+\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} = \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{X}^{T}\mathbf{y}\text{.}
+\end{equation}\]</span>
+Then
+<span class="math display">\[\begin{equation}
+\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} = \mathbf{0}
+\end{equation}\]</span>
+or
+<span class="math display">\[\begin{equation}
+\mathbf{X}^{T}\mathbf{X}(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2}) = \mathbf{0}\text{.}
+\end{equation}\]</span>
+Multiplying both sides by <span class="math inline">\((\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\)</span> yields
+<span class="math display">\[\begin{equation}
+\tilde{\mathbf{A}}(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2}) = \mathbf{0} \implies \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} =\tilde{\mathbf{A}} \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} \text{.}
+\end{equation}\]</span>
+One can now add <span class="math inline">\(\left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\)</span> to both sides, demonstrating that the solution is invariant to the choice of <span class="math inline">\(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}\)</span>.</p>
