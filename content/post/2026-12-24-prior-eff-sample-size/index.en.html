@@ -55,9 +55,9 @@ Hence
 <span class="math display">\[\begin{equation}
 \mathbb{E}\left[\mathbf{X} \mid \boldsymbol{\theta}\right] = \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \text{.}
 \end{equation}\]</span>
-But we are in Bayesian land, and with being in Bayesian land, we assume there is a prior distribution <span class="math inline">\(\pi_{\boldsymbol{\Theta}}\)</span> (which we assume integrates to <span class="math inline">\(1\)</span>) being applied to the parameter vector. (Note I am using <span class="math inline">\(\boldsymbol{\Theta}\)</span> to denote the random variable associated with a realization <span class="math inline">\(\boldsymbol{\theta}\)</span>.) If we were to take the expectation above with respect to <span class="math inline">\(\boldsymbol{\Theta}\)</span>, the paper shows that if <span class="math inline">\(\mathbf{X} = (X_1, \ldots, X_n)\)</span> are drawn from the distribution associated with <span class="math inline">\(f_{\boldsymbol{\Theta}}\)</span> that
+But we are in Bayesian land, and with being in Bayesian land, we assume there is a prior distribution <span class="math inline">\(\pi_{\boldsymbol{\Theta}}\)</span> (which we assume integrates to <span class="math inline">\(1\)</span>) being applied to the parameter vector. (Note I am using <span class="math inline">\(\boldsymbol{\Theta}\)</span> to denote the random variable associated with a realization <span class="math inline">\(\boldsymbol{\theta}\)</span>.) If we were to take the expectation above with respect to <span class="math inline">\(\boldsymbol{\Theta}\)</span>, the paper shows that if <span class="math inline">\(\mathbf{X} = (X_1, \ldots, X_n)\)</span> are drawn from the distribution associated with <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span> that
 <span class="math display">\[\begin{equation}
-\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right] = \dfrac{n_0}{n_0 + n}\mathbf{x}_0 + \dfrac{n}{n_0 + n}\bar{\mathbf{X}}_n
+\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\Theta})  \mid \mathbf{X}\right] = \dfrac{n_0}{n_0 + n}\mathbf{x}_0 + \dfrac{n}{n_0 + n}\bar{\mathbf{X}}_n
 \end{equation}\]</span>
 where <span class="math inline">\(\bar{\mathbf{X}}_n = \dfrac{1}{n}\sum_{i=1}^{n}\mathbf{X}_i\)</span> is the sample mean, and <span class="math inline">\(\mathbf{x}_0\)</span> is some value in the interior of the support of the measure <span class="math inline">\(\mu\)</span>. Here it is assumed that <span class="math inline">\(\pi_{\boldsymbol{\Theta}}\)</span> depends on <span class="math inline">\(\mathbf{x}_0\)</span> and a value <span class="math inline">\(n_0 &gt; 0\)</span> such that
 <span class="math display">\[\begin{equation}
@@ -65,7 +65,7 @@ where <span class="math inline">\(\bar{\mathbf{X}}_n = \dfrac{1}{n}\sum_{i=1}^{n
 \end{equation}\]</span>
 We observe the above, by design, yields a conjugate prior because it’s functionally in the same form as <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span>. Then, the authors go on to say:</p>
 <blockquote>
-<p>The weights in the linear combination [associated with <span class="math inline">\(\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right]\)</span>] are proportional to <span class="math inline">\(n_0\)</span> and the sample size—in this sense <span class="math inline">\(n_0\)</span> might be thought of as a prior sample size.</p>
+<p>The weights in the linear combination [associated with <span class="math inline">\(\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\Theta})  \mid \mathbf{X}\right]\)</span>] are proportional to <span class="math inline">\(n_0\)</span> and the sample size—in this sense <span class="math inline">\(n_0\)</span> might be thought of as a prior sample size.</p>
 </blockquote>
 </div>
 <div id="applying-the-above-to-vidakovics-examples" class="section level2">
@@ -89,7 +89,7 @@ Hence
 <span class="math display">\[\begin{equation}
 n\log(1-p) = n\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}} \right)
 \end{equation}\]</span>
-and (note the minus sign on the <span class="math inline">\(M(\boldsymbol{\Theta})\)</span> in the definition of <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span>!)
+and (note the minus sign on the <span class="math inline">\(M(\boldsymbol{\theta})\)</span> in the definition of <span class="math inline">\(f_{\boldsymbol{\theta}}\)</span>!)
 <span class="math display">\[\begin{equation}
 M(\theta) = - n\log(1-p) = -n\log\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}}\right) = -n\log\left( \dfrac{1}{e^{\theta} + 1}\right) = n\log(e^\theta + 1)
 \end{equation}\]</span>

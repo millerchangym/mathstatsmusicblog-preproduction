@@ -54,9 +54,9 @@ Hence
 \begin{equation}
 \mathbb{E}\left[\mathbf{X} \mid \boldsymbol{\theta}\right] = \nabla_{\boldsymbol{\theta}}M(\boldsymbol{\theta}) \text{.}
 \end{equation}
-But we are in Bayesian land, and with being in Bayesian land, we assume there is a prior distribution $\pi_{\boldsymbol{\Theta}}$ (which we assume integrates to $1$) being applied to the parameter vector. (Note I am using $\boldsymbol{\Theta}$ to denote the random variable associated with a realization $\boldsymbol{\theta}$.) If we were to take the expectation above with respect to $\boldsymbol{\Theta}$, the paper shows that if $\mathbf{X} = (X_1, \ldots, X_n)$ are drawn from the distribution associated with $f_{\boldsymbol{\Theta}}$ that
+But we are in Bayesian land, and with being in Bayesian land, we assume there is a prior distribution $\pi_{\boldsymbol{\Theta}}$ (which we assume integrates to $1$) being applied to the parameter vector. (Note I am using $\boldsymbol{\Theta}$ to denote the random variable associated with a realization $\boldsymbol{\theta}$.) If we were to take the expectation above with respect to $\boldsymbol{\Theta}$, the paper shows that if $\mathbf{X} = (X_1, \ldots, X_n)$ are drawn from the distribution associated with $f_{\boldsymbol{\theta}}$ that
 \begin{equation}
-\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right] = \dfrac{n_0}{n_0 + n}\mathbf{x}_0 + \dfrac{n}{n_0 + n}\bar{\mathbf{X}}_n
+\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\Theta})  \mid \mathbf{X}\right] = \dfrac{n_0}{n_0 + n}\mathbf{x}_0 + \dfrac{n}{n_0 + n}\bar{\mathbf{X}}_n
 \end{equation}
 where $\bar{\mathbf{X}}_n = \dfrac{1}{n}\sum_{i=1}^{n}\mathbf{X}_i$ is the sample mean, and $\mathbf{x}_0$ is some value in the interior of the support of the measure $\mu$. Here it is assumed that $\pi_{\boldsymbol{\Theta}}$ depends on $\mathbf{x}_0$ and a value $n_0 > 0$ such that
 \begin{equation}
@@ -64,7 +64,7 @@ where $\bar{\mathbf{X}}_n = \dfrac{1}{n}\sum_{i=1}^{n}\mathbf{X}_i$ is the sampl
 \end{equation}
 We observe the above, by design, yields a conjugate prior because it's functionally in the same form as  $f_{\boldsymbol{\theta}}$. Then, the authors go on to say:
 
-> The weights in the linear combination [associated with $\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\theta})  \mid \mathbf{X}\right]$] are proportional to $n_0$ and the sample size&mdash;in this sense $n_0$ might be thought of as a prior sample size.
+> The weights in the linear combination [associated with $\mathbb{E}\left[\nabla_{\boldsymbol{\Theta}}M(\boldsymbol{\Theta})  \mid \mathbf{X}\right]$] are proportional to $n_0$ and the sample size&mdash;in this sense $n_0$ might be thought of as a prior sample size.
 
 ## Applying the above to Vidakovic's examples
 
@@ -88,7 +88,7 @@ Hence
 \begin{equation}
 n\log(1-p) = n\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}} \right)
 \end{equation}
-and (note the minus sign on the $M(\boldsymbol{\Theta})$ in the definition of $f_{\boldsymbol{\theta}}$!)
+and (note the minus sign on the $M(\boldsymbol{\theta})$ in the definition of $f_{\boldsymbol{\theta}}$!)
 \begin{equation}
 M(\theta) = - n\log(1-p) = -n\log\left(\dfrac{ e^{-\theta}}{1+e^{-\theta}}\right) = -n\log\left( \dfrac{1}{e^{\theta} + 1}\right) = n\log(e^\theta + 1)
 \end{equation}
