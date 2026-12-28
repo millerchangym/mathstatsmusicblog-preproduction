@@ -228,4 +228,4 @@ Multiplying both sides by $(\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}$ yield
 \begin{equation}
 \tilde{\mathbf{A}}(\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} - \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2}) = \mathbf{0} \implies \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 1} =\tilde{\mathbf{A}} \hat{\boldsymbol{\beta}}_{\mathrm{OLS}, 2} \text{.}
 \end{equation}
-One can now add $\left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}$ to both sides, demonstrating that the solution is invariant to the choice of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$.
+One can now multiply $\left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}$ to both sides, demonstrating that the solution is invariant to the choice of $\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}$.
