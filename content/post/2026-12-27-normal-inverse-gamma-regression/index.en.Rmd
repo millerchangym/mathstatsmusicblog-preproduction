@@ -22,7 +22,7 @@ projects: []
 
 *Views and opinions expressed are solely my own.*
 
-Suppose $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ in the standard linear regression framework with $\mathbf{Y}$ and $\boldsymbol{\beta}$ being vectors, where we assume $\mathbf{X}$ is a fixed matrix. Let $\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)$ (i.e., multivariate normal with mean of the zero vector and covariance matris being equal to $\Sigma^2$ times the identity matrix). 
+Suppose $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ in the standard linear regression framework with $\mathbf{Y}$ and $\boldsymbol{\beta}$ being vectors, where we assume $\mathbf{X}$ is a fixed matrix. Let $\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)$ (i.e., multivariate normal with mean of the zero vector and covariance matrix being equal to $\Sigma^2$ times the identity matrix). 
 
 It follows that $\mathbf{Y} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{X}\mathbf{B}, \Sigma^2\mathbf{I} \right)$ from standard multivariate-normal results.
 
@@ -82,7 +82,7 @@ From here, we have some tedious algebra. We observe that
 \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) = \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
 &= \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} - \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
 \end{align}
-Now, by symmetry of the Euclidean inner product with vectors (i.e., $\mathbf{x}^{T}\mathbf{y} = \mathbf{y}^{T}\mathbf{x}$) and since $\mathbf{V}$ is symmetric positive definite, it has a symmetric inverse, we have
+We note the symmetry of the Euclidean inner product with vectors (i.e., $\mathbf{x}^{T}\mathbf{y} = \mathbf{y}^{T}\mathbf{x}$) and the fact that since $\mathbf{V}$ is symmetric positive definite, it has a symmetric inverse. Thus
 \begin{align}
 &\mathbf{y}^{T}\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} \\
 &\boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} = \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta}\text{.}
@@ -208,6 +208,7 @@ so that
 &= (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu}\text{.}
 \end{align}
 Let $\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}$. Then
-\begin{equation}
-\boldsymbol{\mu}_t = \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} = \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
-\end{equation} 
+\begin{align}
+\boldsymbol{\mu}_t &= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} \\
+&= \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
+\end{align} 
