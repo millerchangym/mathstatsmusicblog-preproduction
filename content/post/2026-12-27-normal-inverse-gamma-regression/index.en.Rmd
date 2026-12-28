@@ -1,0 +1,209 @@
+---
+title: The normal - inverse Gamma regression problem
+author: Yeng Miller-Chang
+date: '2026-12-27'
+slug: normal-inverse-gamma-regression
+categories: []
+tags:
+  - bayesian-statistics
+  - statistics
+  - linear-regression
+subtitle: ''
+summary: ''
+authors: []
+lastmod: '2026-12-27T20:10:09-06:00'
+featured: false
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: false
+projects: []
+---
+
+*Views and opinions expressed are solely my own.*
+
+Suppose $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ in the standard linear regression framework with $\mathbf{Y}$ and $\boldsymbol{\beta}$ being vectors, where we assume $\mathbf{X}$ is a fixed matrix. Let $\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)$ (i.e., multivariate normal with mean of the zero vector and covariance matris being equal to $\Sigma^2$ times the identity matrix). 
+
+It follows that $\mathbf{Y} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{X}\mathbf{B}, \Sigma^2\mathbf{I} \right)$ from standard multivariate-normal results.
+
+The priors we assume are
+\begin{align}
+&\mathbf{B} \mid \Sigma^2 \sim \mathcal{N}\left(\boldsymbol{\mu}, \Sigma^2\mathbf{V} \right) \\
+&\Sigma^2 \sim \mathrm{IG}(a, b)
+\end{align}
+where $\mathrm{IG}$ denotes the inverse-Gamma distribution, and $\mathbf{V}$ is assumed to be a (symmetric) positive-definite matrix. 
+
+Here, I am interested in deriving the posterior mean of $\mathbf{B} \mid \mathbf{Y}$.
+
+Hence, consider the posterior distribution: 
+\begin{align}
+f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}(\boldsymbol{\beta}, \sigma^2 \mid \mathbf{y}) &\propto f_{\mathbf{Y} \mid \mathbf{B}, \Sigma^2}(\mathbf{y} \mid \boldsymbol{\beta}, \sigma^2)\pi_{\mathbf{B}, \Sigma^2}(\boldsymbol{\beta}, \sigma^2) \\
+&= f_{\mathbf{Y} \mid \mathbf{B}, \Sigma^2}(\mathbf{y} \mid \boldsymbol{\beta}, \sigma^2)\pi_{\mathbf{B} \mid \Sigma^2}(\boldsymbol{\beta} \mid \sigma^2)\pi_{\Sigma^2}(\sigma^2) \\
+&\propto \dfrac{1}{(\sigma^2)^{n/2}}\exp\left(-\dfrac{1}{2}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\sigma^{-2}\mathbf{I}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)\right)\\
+&\quad \dfrac{1}{(\sigma^2)^{p/2}}\exp\left(-\dfrac{1}{2}\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\sigma^{-2}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)\right)(\sigma^{2})^{-(a + 1)}\exp\left(-\dfrac{b}{\sigma^2} \right)\text{.}
+\end{align}
+In the above, it is assumed that $\mathbf{Y} \in \mathbb{R}^n$ and $\mathbf{B} \in \mathbb{R}^p$. Note that in performing the computations above, 
+\begin{align}
+&\sqrt{\det\left(\sigma^2\mathbf{I} \right)} = \sqrt{\sigma^{2n}\det(\mathbf{I})} = \sigma^n = (\sigma^2)^{n/2} \\
+&\sqrt{\det\left(\sigma^2\mathbf{V} \right)} = \sqrt{\sigma^{2p}\det(\mathbf{V})} = \sigma^p \sqrt{\det(\mathbf{V})} \propto \sigma^p = (\sigma^2)^{p/2}\text{.}
+\end{align}
+We factor out the $\sigma^{-2}$ from both of the normal densities and remove the identity matrix. Thus, from the above, we then have
+\begin{align}
+f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}(\boldsymbol{\beta}, \sigma^2 \mid \mathbf{y}) &\propto (\sigma^2)^{-(n/2 + p/2 + a + 1)}\\
+&\exp\left(-\dfrac{1}{2\sigma^2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] - \dfrac{b}{\sigma^2}\right) \\
+&= (\sigma^2)^{-(n/2 + p/2 + a + 1)}\exp\left(-\dfrac{1}{\sigma^2}\left\{\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b\right\}\right)\text{.}
+\end{align}
+Now we make use of the fact that
+\begin{equation}
+f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) = \int_{0}^{\infty}f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}(\boldsymbol{\beta}, \sigma^2 \mid \mathbf{y}) \mathrm{d}\sigma^2\text{.}
+\end{equation}
+Note $\sigma^{-2} = 1/\sigma^2$. Thus, we recognize as a function of $\sigma^2$, $f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}$ is proportional to an inverse-Gamma density with shape parameter $\dfrac{n}{2} + \dfrac{p}{2} + a$ and scale parameter $\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b$. If we suppose the shape parameter is $c$ and the scale parameter is $d$, the inverse-Gamma density is
+\begin{equation}
+\dfrac{d^c}{\Gamma(c)}(1/x)^{c+1}\exp(-d/x)
+\end{equation}
+for $x > 0$. Hence,
+\begin{equation}
+\int_{0}^{\infty}(1/x)^{c+1}\exp(-d/x)\mathrm{d}x = \dfrac{\Gamma(c)}{d^c}\text{.}
+\end{equation}
+Hence,
+\begin{align}
+f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) &= \int_{0}^{\infty}f_{\mathbf{B}, \Sigma^2 \mid \mathbf{Y}}(\boldsymbol{\beta}, \sigma^2 \mid \mathbf{y}) \mathrm{d}\sigma^2 \\
+&\propto \dfrac{\Gamma\left(\dfrac{n}{2} + \dfrac{p}{2} + a \right)}{\left\{\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b\right\}^{n/2 + p/2 + a }} \\
+&\propto \left\{\dfrac{1}{2}\left[\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) + \left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \right] + b\right\}^{-(n/2 + p/2 + a )}\text{.}
+\end{align}
+From here, we have some tedious algebra. We observe that
+\begin{align}
+\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) &= \left(\mathbf{y}^T - \boldsymbol{\beta}^T\mathbf{X}^T \right)\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) \\
+&= \mathbf{y}^{T}\mathbf{y} - \mathbf{y}^{T}\mathbf{X}\boldsymbol{\beta} - \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} + \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta} \\
+\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) &= \left(\boldsymbol{\beta}^{T} - \boldsymbol{\mu}^{T} \right)\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) = \left(\boldsymbol{\beta}^{T}\mathbf{V}^{-1} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1} \right)\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) \\
+&= \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} - \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
+\end{align}
+Now, by symmetry of the Euclidean inner product with vectors (i.e., $\mathbf{x}^{T}\mathbf{y} = \mathbf{y}^{T}\mathbf{x}$) and since $\mathbf{V}$ is symmetric positive definite, it has a symmetric inverse, we have
+\begin{align}
+&\mathbf{y}^{T}\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} \\
+&\boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} = \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\beta}\text{.}
+\end{align}
+Thus
+\begin{align}
+&\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right)^{T}\left(\mathbf{y} - \mathbf{X}\boldsymbol{\beta} \right) = \mathbf{y}^{T}\mathbf{y} - 2\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{y} + \boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta} \\
+&\left(\boldsymbol{\beta} - \boldsymbol{\mu} \right)^{T}\mathbf{V}^{-1}\left(\boldsymbol{\beta} - \boldsymbol{\mu}\right) = \boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\beta} - 2\boldsymbol{\beta}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
+\end{align}
+The sum of these two quadratic forms is thus (after factoring out $\boldsymbol{\beta}^{T}$ on the left as applicable)
+\begin{equation}
+\mathbf{y}^{T}\mathbf{y}+ \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} + \boldsymbol{\beta}^{T}\left( -2\mathbf{X}^T\mathbf{y} + \mathbf{X}^T\mathbf{X}\boldsymbol{\beta} +\mathbf{V}^{-1}\boldsymbol{\beta} - 2\mathbf{V}^{-1}\boldsymbol{\mu}\right) 
+\end{equation}
+and then factoring out $\boldsymbol{\beta}$ on the right as applicable, we obtain
+\begin{equation}
+\mathbf{y}^{T}\mathbf{y}+ \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} + \boldsymbol{\beta}^{T}\left( -2\mathbf{X}^T\mathbf{y} - 2\mathbf{V}^{-1}\boldsymbol{\mu}\right) + \boldsymbol{\beta}^{T}\left(\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1}\right)\boldsymbol{\beta}\text{.}
+\end{equation}
+
+We now [complete the square](https://en.wikipedia.org/wiki/Completing_the_square#Matrix_case) and notice that $\mathbf{A} = \mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1}$ is symmetric. For any non-zero vector $\mathbf{z}$, 
+\begin{equation}
+\mathbf{z}^{T}\left(\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1}\right)\mathbf{z} = \mathbf{z}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{z} + \mathbf{z}^{T}\mathbf{V}^{-1}\mathbf{z}  = \|\mathbf{X}\mathbf{z}\|^2 + \mathbf{z}^{T}\mathbf{V}^{-1}\mathbf{z} > 0
+\end{equation}
+because $\mathbf{V}$ being positive definite implies $\mathbf{V}^{-1}$ is positive definite as well. Hence, $\mathbf{A} = \mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1}$ is positive definite and is also invertible.
+
+Let $\mathbf{b} = -2\mathbf{X}^T\mathbf{y} - 2\mathbf{V}^{-1}\boldsymbol{\mu}$ and $c = \mathbf{y}^{T}\mathbf{y}+ \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu}$. We now write the above as
+\begin{align}
+\boldsymbol{\beta}^{T}\mathbf{A}\boldsymbol{\beta} + \boldsymbol{\beta}^{T}\mathbf{b} + c 
+\text{.}
+\end{align}
+Now observe that for some vector $\mathbf{h}$,
+\begin{align}
+(\boldsymbol{\beta} + \mathbf{h})^{T}\mathbf{A}(\boldsymbol{\beta} + \mathbf{h}) &= (\boldsymbol{\beta}^{T}\mathbf{A} + \mathbf{h}^{T}\mathbf{A})(\boldsymbol{\beta} + \mathbf{h}) \\
+&= \boldsymbol{\beta}^{T}\mathbf{A}\boldsymbol{\beta} + \boldsymbol{\beta}^{T}\mathbf{A}\mathbf{h} + \mathbf{h}^{T}\mathbf{A}\boldsymbol{\beta} + \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= \boldsymbol{\beta}^{T}\mathbf{A}\boldsymbol{\beta} + \boldsymbol{\beta}^{T}\mathbf{A}\mathbf{h} + \boldsymbol{\beta}^{T}\mathbf{A}\mathbf{h} + \mathbf{h}^{T}\mathbf{A}\mathbf{h} \text{ by symmetry} \\
+&= \boldsymbol{\beta}^{T}\mathbf{A}\boldsymbol{\beta} + 2\boldsymbol{\beta}^{T}\mathbf{A}\mathbf{h} + \mathbf{h}^{T}\mathbf{A}\mathbf{h}\text{.}
+\end{align}
+Comparing terms, we clearly see that
+\begin{equation}
+\boldsymbol{\beta}^{T}\mathbf{b} = 2\boldsymbol{\beta}^{T}\mathbf{A}\mathbf{h} \implies \mathbf{b} = 2\mathbf{A}\mathbf{h} \implies \mathbf{h} = \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\text{.}
+\end{equation}
+and thus by adding and subtracting $\mathbf{h}^{T}\mathbf{A}\mathbf{h}$, we obtain
+\begin{equation}
+\boldsymbol{\beta}^{T}\mathbf{A}\boldsymbol{\beta} + \boldsymbol{\beta}^{T}\mathbf{b} + c = \left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right) + c - \mathbf{h}^{T}\mathbf{A}\mathbf{h}\text{.}
+\end{equation}
+Finally, we have shown that
+\begin{align}
+f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) &\propto \left\{\dfrac{1}{2}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right) + c - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \right] + b\right\}^{-(n/2 + p/2 + a )} \\
+&= \left\{\dfrac{1}{2}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + \dfrac{1}{2}\left[c - \mathbf{h}^{T}\mathbf{A}\mathbf{h}  + 2b\right]\right\}^{-(n/2 + p/2 + a )}\text{.}
+\end{align}
+Let $\tilde{c} = \dfrac{1}{2}\left(c - \mathbf{h}^{T}\mathbf{A}\mathbf{h}  + 2b\right)$, then it follows that we have
+\begin{align}
+f_{\mathbf{B} \mid \mathbf{Y}}(\boldsymbol{\beta}\mid \mathbf{y}) &\propto \left\{\dfrac{1}{2}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + \tilde{c}\right\}^{-(n/2 + p/2 + a )} \\
+&= \left[\tilde{c}\left\{\dfrac{1}{2\tilde{c}}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + 1\right\}\right]^{-(n/2 + p/2 + a )} \\
+&= \left(\tilde{c}\right)^{-(n/2 + p/2 + a )}\left\{\dfrac{1}{2\tilde{c}}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + 1\right\}^{-(n/2 + p/2 + a )} \\
+&\propto \left\{\dfrac{1}{2\tilde{c}}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] + 1\right\}^{-(n/2 + p/2 + a )}\text{.}
+\end{align}
+This looks like the kernel of a [multivariate $t$-distribution](https://en.wikipedia.org/wiki/Multivariate_t-distribution). We verify this. To reduce ambiguity, I use $t_{p_t}(\boldsymbol{\mu}_t, \boldsymbol{\Sigma}_t, \nu)$ to denote the parameters according to the Wikipedia definition.
+
+Clearly $\boldsymbol{\mu}_t = -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}$. As $\boldsymbol{\beta}$ is a $p$-dimensional vector, we know from matching the exponents that
+\begin{equation}
+\dfrac{\nu + p}{2} = \dfrac{n}{2} + \dfrac{p}{2} + a \implies \dfrac{\nu}{2} = \dfrac{n}{2} + a \implies \nu = n + 2a\text{.}
+\end{equation}
+As $n \geq 1$ and $a$ must be positive (since it is one of the inverse-Gamma hyperparameters), it follows that $\nu > 1$, meaning that if $\boldsymbol{\beta}$ does follow a multivariate $t$-distribution, the mean exists. Next, we write
+\begin{equation}
+\dfrac{1}{2\tilde{c}}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\mathbf{A}\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right] = \dfrac{1}{\nu}\left[\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)^{T}\left(\dfrac{\nu}{2\tilde{c}}\mathbf{A}\right)\left(\boldsymbol{\beta} + \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2}\right)\right]\text{.}
+\end{equation}
+Therefore, 
+\begin{equation}
+\boldsymbol{\Sigma}_t^{-1} = \dfrac{\nu}{2\tilde{c}}\mathbf{A} \implies \boldsymbol{\Sigma}_t = \dfrac{2\tilde{c}}{\nu}\mathbf{A}^{-1}\text{.}
+\end{equation}
+We show that $\boldsymbol{\Sigma}_t$ is positive definite. $\mathbf{A}^{-1}$ is positive definite because $\mathbf{A}$ is positive definite. Thus, any positive scalar multiple of $\mathbf{A}^{-1}$ is also positive definite. Since $\dfrac{2}{\nu}$ is positive, it remains to show that $\tilde{c}$ is positive. By definition, $\tilde{c} = \dfrac{1}{2}\left(c - \mathbf{h}^{T}\mathbf{A}\mathbf{h}  + 2b\right)$. Since $b > 0$ due to it being an inverse-Gamma hyperparameter, it suffices to show that $c - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \geq 0$. We have
+\begin{align}
+c - \mathbf{h}^{T}\mathbf{A}\mathbf{h} &= \mathbf{y}^{T}\mathbf{y} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= (\mathbf{y}^{T}\mathbf{y} + 2\mathbf{h}^{T}\mathbf{X}^{T}\mathbf{y} +  \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h}) - 2\mathbf{h}^{T}\mathbf{X}^{T}\mathbf{y} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= (\mathbf{y} + \mathbf{X}\mathbf{h})^{T}(\mathbf{y} + \mathbf{X}\mathbf{h}) - 2\mathbf{h}^{T}\mathbf{X}^{T}\mathbf{y} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= (\mathbf{y} + \mathbf{X}\mathbf{h})^{T}(\mathbf{y} + \mathbf{X}\mathbf{h}) - 2\mathbf{h}^{T}\mathbf{X}^{T}\mathbf{y} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h}\text{.}
+\end{align}
+We recall 
+\begin{equation}
+\mathbf{h} = \dfrac{\mathbf{A}^{-1}\mathbf{b}}{2} = \dfrac{1}{2}\mathbf{A}^{-1}(-2\mathbf{X}^T\mathbf{y} - 2\mathbf{V}^{-1}\boldsymbol{\mu}) = \mathbf{A}^{-1}(-\mathbf{X}^T\mathbf{y} - \mathbf{V}^{-1}\boldsymbol{\mu})\text{.}
+\end{equation}
+This implies that
+\begin{equation}
+\mathbf{A}\mathbf{h} = -\mathbf{X}^T\mathbf{y} - \mathbf{V}^{-1}\boldsymbol{\mu}
+\end{equation}
+so that
+\begin{equation}
+\mathbf{X}^{T}\mathbf{y} = -\mathbf{A}\mathbf{h}- \mathbf{V}^{-1}\boldsymbol{\mu}\text{.}
+\end{equation}
+Hence,
+\begin{align}
+- 2\mathbf{h}^{T}\mathbf{X}^{T}\mathbf{y} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} &= - 2\mathbf{h}^{T}(-\mathbf{A}\mathbf{h}- \mathbf{V}^{-1}\boldsymbol{\mu}) - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= 2\mathbf{h}^{T}\mathbf{A}\mathbf{h} + 2\mathbf{h}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{A}\mathbf{h} \\
+&= \mathbf{h}^{T}\mathbf{A}\mathbf{h} + 2\mathbf{h}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{h}^{T}\mathbf{X}^{T}\mathbf{X}\mathbf{h} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} \\
+&= \mathbf{h}^{T}(\mathbf{A} - \mathbf{X}^{T}\mathbf{X})\mathbf{h} +  2\mathbf{h}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} \\
+&= \mathbf{h}^{T}\mathbf{V}^{-1}\mathbf{h} +  2\mathbf{h}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} + \boldsymbol{\mu}^{T}\mathbf{V}^{-1}\boldsymbol{\mu} \\
+&= (\boldsymbol{\mu} + \mathbf{h})^{T}\boldsymbol{V}^{-1}(\boldsymbol{\mu} + \mathbf{h})\text{.}
+\end{align}
+Hence,
+\begin{equation}
+c - \mathbf{h}^{T}\mathbf{A}\mathbf{h} = (\mathbf{y} + \mathbf{X}\mathbf{h})^{T}(\mathbf{y} + \mathbf{X}\mathbf{h}) + (\boldsymbol{\mu} + \mathbf{h})^{T}\boldsymbol{V}^{-1}(\boldsymbol{\mu} + \mathbf{h}) \geq 0
+\end{equation}
+since it is a sum of two quadratic forms, as desired. Hence $\boldsymbol{\Sigma}_t$ is positive definite.
+
+Therefore, the posterior mean of $\boldsymbol{B} \mid \mathbf{Y}$ is given by (per the Wikipedia page)
+\begin{align}
+\boldsymbol{\mu}_t &= -\dfrac{\mathbf{A}^{-1}\mathbf{b}}{2} \\
+&= -\dfrac{1}{2}(\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}(-2\mathbf{X}^T\mathbf{y} - 2\mathbf{V}^{-1}\boldsymbol{\mu}) \\
+&= (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}(\mathbf{X}^T\mathbf{y} + \mathbf{V}^{-1}\boldsymbol{\mu}) 
+\end{align}
+By the OLS normal equations, we have
+\begin{equation}
+\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} = \mathbf{X}^T\mathbf{y}\text{.}
+\end{equation}
+We also write
+\begin{equation}
+\mathbf{V}^{-1}\boldsymbol{\mu} = \mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu} + \mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu}
+\end{equation}
+so that
+\begin{align}
+\boldsymbol{\mu}_t &= (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\left(\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu} + \mathbf{V}^{-1}\boldsymbol{\mu} - \mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu} \right) \\
+&= (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\left[\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \left(\mathbf{X}^{T}\mathbf{X} + \mathbf{V}^{-1}\right)\boldsymbol{\mu} - \mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu} \right] \\
+&= (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}\boldsymbol{\mu}\text{.}
+\end{align}
+Let $\tilde{\mathbf{A}} = (\mathbf{X}^T\mathbf{X} +\mathbf{V}^{-1})^{-1}\mathbf{X}^{T}\mathbf{X}$. Then
+\begin{equation}
+\boldsymbol{\mu}_t = \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}} + \mathbf{I}\boldsymbol{\mu} - \tilde{\mathbf{A}}\boldsymbol{\mu} = \tilde{\mathbf{A}}\hat{\boldsymbol{\beta}}_{\mathrm{OLS}}  + \left(\mathbf{I} - \tilde{\mathbf{A}}\right)\boldsymbol{\mu}\text{.}
+\end{equation} 
