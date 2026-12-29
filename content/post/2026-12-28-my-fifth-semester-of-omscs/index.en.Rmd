@@ -1,0 +1,41 @@
+---
+title: My fifth semester of OMSCS
+author: Yeng Miller-Chang
+date: '2026-12-28'
+slug: my-fifth-semester-of-omscs
+categories: []
+tags:
+  - omscs
+  - computer-science
+  - game-ai
+  - computer-graphics
+  - gaussian-splatting
+subtitle: ''
+summary: ''
+authors: []
+lastmod: '2026-12-28T18:26:38-06:00'
+featured: false
+image:
+  caption: ''
+  focal_point: ''
+  preview_only: false
+projects: []
+---
+
+*Views and opinions expressed are solely my own.*
+
+**The inevitable question**: I got an A in [Game AI (CS 7632)](https://omscs.gatech.edu/cs-7632-game-ai) and an A in [Computer Graphics in the AI Era (CS 8803 O27)](https://omscs.gatech.edu/cs-8803-o27-computer-graphics-ai-era). 
+
+## Some thoughts
+
+This was a very enjoyable semester for multiple reasons: the workload wasn't too bad, the courses ran very smoothly, and this semester in particular gave me the satisfaction of seeing a graphical rendering of my work in two different contexts. 
+
+One thing I had to learn to appreciate this semester is that in the journey of creating realistic AI movement and graphics, I had to learn more physics than I had been exposed to previously. I learned how to use physics to help an AI-driven car make smarter decisions when driving a very curvy course. I learned how to use position-based dynamics to build interactive graphics and got an intro to physics-informed neural networks. These are techniques that I can see having valuable application and I've already begun [some personal projects](/post/gaussian-splatting-intro/) toward this end.
+
+I found that these courses complemented each other well and would highly recommend taking them together to get what is oftentimes two perspectives on the same material.
+
+Both of these courses covered a lot of material, honestly too numerous to list here. For those of you seeking this information, I would suggest looking at the syllabus URLs I linked above.
+
+## Next steps
+
+Spring 2027 will (hopefully) be my last semester taking OMSCS. I plan on walking in Atlanta. I've recently started a new job at Target and have been loving it. And in a week, I'll be TAing for [Bayesian Statistics (ISYE 6420)](https://omscs.gatech.edu/isye-6420-bayesian-statistics) in OMSA.
