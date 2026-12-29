@@ -23,7 +23,7 @@ projects: []
 
 
 <p><em>Views and opinions expressed are solely my own.</em></p>
-<p>Suppose <span class="math inline">\(\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}\)</span> in the standard linear regression framework with <span class="math inline">\(\mathbf{Y}\)</span> and <span class="math inline">\(\boldsymbol{\beta}\)</span> being vectors, where we assume <span class="math inline">\(\mathbf{X}\)</span> is a fixed matrix. Let <span class="math inline">\(\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)\)</span> (i.e., multivariate normal with mean of the zero vector and covariance matrix being equal to <span class="math inline">\(\Sigma^2\)</span> times the identity matrix).</p>
+<p>Suppose <span class="math inline">\(\mathbf{Y} = \mathbf{X}\mathbf{B} + \boldsymbol{\epsilon}\)</span> in the standard linear regression framework with <span class="math inline">\(\mathbf{Y}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> being vectors, where we assume <span class="math inline">\(\mathbf{X}\)</span> is a fixed matrix. Let <span class="math inline">\(\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)\)</span> (i.e., multivariate normal with mean of the zero vector and covariance matrix being equal to <span class="math inline">\(\Sigma^2\)</span> times the identity matrix).</p>
 <p>It follows that <span class="math inline">\(\mathbf{Y} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{X}\mathbf{B}, \Sigma^2\mathbf{I} \right)\)</span> from standard multivariate-normal results.</p>
 <p>The priors we assume are
 <span class="math display">\[\begin{align}

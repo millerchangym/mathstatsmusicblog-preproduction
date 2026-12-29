@@ -22,7 +22,7 @@ projects: []
 
 *Views and opinions expressed are solely my own.*
 
-Suppose $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$ in the standard linear regression framework with $\mathbf{Y}$ and $\boldsymbol{\beta}$ being vectors, where we assume $\mathbf{X}$ is a fixed matrix. Let $\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)$ (i.e., multivariate normal with mean of the zero vector and covariance matrix being equal to $\Sigma^2$ times the identity matrix). 
+Suppose $\mathbf{Y} = \mathbf{X}\mathbf{B} + \boldsymbol{\epsilon}$ in the standard linear regression framework with $\mathbf{Y}$ and $\mathbf{B}$ being vectors, where we assume $\mathbf{X}$ is a fixed matrix. Let $\boldsymbol{\epsilon} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{0}, \Sigma^2\mathbf{I} \right)$ (i.e., multivariate normal with mean of the zero vector and covariance matrix being equal to $\Sigma^2$ times the identity matrix). 
 
 It follows that $\mathbf{Y} \mid (\mathbf{B}, \Sigma^2) \sim \mathcal{N}\left(\mathbf{X}\mathbf{B}, \Sigma^2\mathbf{I} \right)$ from standard multivariate-normal results.
 
